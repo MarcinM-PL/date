@@ -1,0 +1,77 @@
+
+#tekst{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 400px;
+}
+#rok_ur{
+    width: 190px;
+    font-size: large  
+}
+#przycisk{
+    margin-top: 3px;
+    width: 70px;
+    font-size: large
+}
+h3{
+    margin-top: 0px;
+    font-weight:500;
+}
+h1{
+    margin-bottom: 10px;
+    font-weight:500;
+}
+p{
+    font-weight:500;
+    font-size: larger;
+}
+#con{
+    margin-left: auto;
+    margin-right: auto;
+    width: 890px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    background-color:rgba(15, 227, 235, 0.705);
+    height: 230px;
+    margin-top: 40px;
+    border: 3px solid rgba(14, 185, 190, 0.705);
+    border-radius: 0px 30px 0px 30px;
+    box-shadow:  5px  5px 10px blue;
+}
+#nowy{
+    margin-top: 60px;
+    display: none;
+    margin-left: auto;
+    margin-right: auto;
+    width: 540px;
+    flex-direction: column;
+    align-items: center;
+    height: 460px;
+    background-color:rgba(15, 227, 235, 0.705);
+    border: 3px solid rgba(14, 185, 190, 0.705);
+    border-radius: 0px 30px 0px 30px;
+    box-shadow:  5px  5px 10px blue;
+    
+}
+img{
+    width: 250px;
+    height: 250px;
+    border: 2px black dashed;
+    border-radius:  15px 15px 15px 15px ;
+}
+#tajemnica{
+    width: 100px;
+    margin-top: 10px;
+}
+div{
+    margin-top: 10px;
+}
+#obraz{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 450px;
+}

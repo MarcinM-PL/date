@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wiek</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <div id="con">
+    <h1>Czy możesz</h1>
+    <div id="tekst">
+        <h3>mieć prawo jazdy</h3>
+        <h3>VS</h3>
+        <h3>być prezydentem</h3>
+    </div>
+    <input type="number" id="rok_ur" placeholder="Podaj rok urodzenia" maxlength="4">
+    <button id="przycisk">Oblicz</button>
+    <p id="wynik"></p>
+    </div>
+    <div id="nowy">
+        <div>
+        <input type="radio" name="wybór" value="prawo_jazdy" id="pj">prawo jazdy
+        </div>
+        <div>
+        <input type="radio" name="wybór" value="prezydent" id="p">prezydent
+        </div>
+        <button id="tajemnica">sprawdź</button>
+        <div id="obraz">
+        </div>
+    </div>
+
+    <script>
+        let pj = document.getElementById('pj')
+        let p = document.getElementById('p')
+        let tajemnica = document.getElementById('tajemnica')
+        tajemnica.addEventListener("click",grafika)
+        let ukryty = document.getElementById('nowy')
+        let obraz = document.getElementById('obraz')
+        let wynik = document.getElementById('wynik')
+        let przycisk = document.getElementById('przycisk')
+        przycisk.addEventListener("click",pp)
+        function pp(){
+            let rok_ur = document.getElementById('rok_ur').value
+            let teraz = new Date()
+            let rok = teraz.getFullYear()
+            let wiek = rok - rok_ur
+            if(rok_ur == "")
+            {
+                wynik.innerHTML = `Czy znasz swój rok urodzenia?`
+                cos()
+            }
+            else if(rok < rok_ur)
+            {
+                wynik.innerHTML = `Jeszcze się nie urodziłeś`
+                cos()
+            }
+            else if(wiek < 18)
+            {
+                wynik.innerHTML = `Nie możesz mieć prawo jazdy i być prezydentem ponieważ masz ${wiek} lat`
+                cos()
+            }
+            else if(wiek>=18 && wiek<35)
+            {
+                wynik.innerHTML = `Możesz mieć prawo jazdy ale nie możesz zostać prezydentem ponieważ masz ${wiek} lat`
+                cos()
+            }
+            else if(wiek>=18 && wiek>=35)
+            {
+                wynik.innerHTML = `Możesz mieć prawo jazdy i zostać prezydentem ponieważ masz ${wiek} lat(ale możesz wybrać tylko jedno)`
+                nowa()
+            }
+        }
+        function nowa(){
+            ukryty.style.display = 'flex'
+        }
+        function grafika(){
+            if(pj.checked)
+            {
+                obraz.innerHTML = `<h3>Gratulacje wybrałeś zrobienie prawo jazdy<h3>
+                    <img src="prawo.jpg" alt="prawo_jazdy">`
+            }
+            else if(p.checked)
+            {
+                obraz.innerHTML = `<h3>Gratulacje wybrałeś zostanie prezydentem(pamiętaj po 5 letniej kadencji możesz sobie zrobić prawo jazdy)<h3> 
+                    <img src="prezydent.jpg" alt="prezydent">`
+            }
+        }
+        function cos(){
+            ukryty.style.display = 'none'
+        }
+    </script>
+</body>
+</html>
